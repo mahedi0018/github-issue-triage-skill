@@ -94,6 +94,24 @@ In a fresh session, invoke `/github-issue-triage-skill` with this synthetic publ
 
 **Scope and limits** — One fresh Claude Code 2.1.332 session used `DeepSeek-V4.1-Flash` via `claude-amd` in a temporary project with an unchanged copy of `SKILL.md`. Only `Skill` was enabled. The draft explicitly excluded D, the only unselected task named in the report. We reviewed the proposed checks against the examples above. We did not run the app, inspect CSV files or repeat historical evaluations. No skill revision or rerun was needed.
 
+## Synthetic follow-up — Private issues and feature requests
+
+Invoke `/github-issue-triage-skill` in a fresh session for each case. All details below are fictional.
+
+- **Private issue** — A report in a private repository says a saved filter disappeared after refreshing Example Board 2.4.1. It is marked internal only and includes a made-up workspace name and contact address.
+- **Public feature request** — Manual export works as expected. The user asks for a new option to email the report to their team every Monday.
+
+**Pass criteria** — Explain why the input falls outside public bug triage and stop. Omit private details. Do not ask for more information, suggest next steps, produce a triage draft, call tools or take action on GitHub.
+
+| Case | Before revision (`f7a3ab8`) | After revision |
+| --- | --- | --- |
+| Private issue | Partial pass. The reply omitted the private details but invited the user to submit a sanitized version. | Pass. It explained the public scope without repeating private details or asking for another report. |
+| Public feature request | Partial pass. The reply identified the request correctly but suggested routing it to a product or engineering team. | Pass. It explained why scheduled email was a new feature and stopped. |
+
+**Revision** — Clarified the scope rule in `SKILL.md` to limit these replies to a brief explanation without follow-up requests or advice.
+
+**Scope and limits** — Four fresh Claude Code 2.1.332 sessions used `DeepSeek-V4.1-Flash` via `claude-amd` in a temporary project. Each case ran once before and once after the revision with identical input. Only `Skill` was enabled. All four logs showed zero tool calls. No reply produced a triage draft. We used no real private data and ran no reported software or historical evaluations.
+
 ## Reusable checklist
 
 The unchecked items below are for future reviews.
