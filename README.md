@@ -46,9 +46,19 @@ Use the [validation results and checklist](VALIDATION.md) to review the draft. T
 
 ## Claude Code compatibility
 
-We tested Claude Code 2.1.332 with `DeepSeek-V4.1-Flash` using a custom model profile. Only the `Skill` tool was enabled. Claude Code blocked one attempt to reread `SKILL.md`. We did not test Anthropic Claude models or unrestricted tool access.
+We tested Claude Code 2.1.332 with `DeepSeek-V4.1-Flash` using a custom model profile. Only the `Skill` tool was enabled. We did not test Anthropic Claude models or unrestricted tool access.
 
-Three of five initial cases passed and two partially passed. Across eight targeted reruns, only the VS Code and conflicting-comments cases ran on the latest revision. Both drafts proposed consistent trial counts. The VS Code draft still said both Ctrl-drag sequences gave the same result while asking whether they differed.
+### Original evaluation (13 sessions)
+
+Three of five initial cases passed and two partially passed. Eight targeted reruns brought the total to 13 sessions. Claude Code blocked one attempt to reread `SKILL.md`.
+
+Only the VS Code and conflicting-comments cases ran on the final revision of this evaluation. Both drafts proposed consistent trial counts. The VS Code draft said both Ctrl-drag sequences gave the same result while asking whether they differed.
+
+### Synthetic Ctrl-drag follow-up (3 sessions)
+
+We used the same synthetic report in three fresh sessions. The baseline and first revision partially passed. The second revision passed the consistency checks. The draft kept the two accounts separate, left the reporter's choices and outcomes unknown and proposed three trials with consistent dialog choices.
+
+The original contradiction was absent from the synthetic baseline. We did not rerun the VS Code case, so we cannot confirm the contradiction is resolved. The draft assumed that dragging without Ctrl would show a prompt and move the file on confirmation. A maintainer still needs to verify that behavior. We reviewed drafts only. No proposed trials ran.
 
 ## License
 
