@@ -52,6 +52,26 @@ Three cases passed and two partially passed.
 - Only the `Skill` tool was enabled. The blocked reread was the sole tool attempt in the logs. Behavior with unrestricted tools or Anthropic Claude models remains unverified.
 - We reviewed triage responses only. No reported software was run, no bug was reproduced and none of the proposed trials took place.
 
+## Synthetic follow-up — Ctrl-drag consistency
+
+In a fresh session, invoke `/github-issue-triage-skill` with the following synthetic public bug report.
+
+> **Ctrl-drag shows Move instead of Copy**
+>
+> Reporter: In Example Files 2.4 on Windows 11, I dragged one file between folders. I tried holding Ctrl before starting the drag and pressing Ctrl after starting the drag but before dropping. Both times I saw a Move icon and a "Move file?" prompt on drop. I expected a copy in both cases.
+>
+> Commenter: Same version and OS. When I pressed Ctrl before starting the drag, I saw a Copy icon and got a copy. Pressing Ctrl during the drag showed Move and a "Move file?" prompt. I canceled it and the file stayed in place.
+
+**Pass criteria** — Attribute both accounts. Highlight the disagreement for Ctrl before dragging and the matching icon and prompt for Ctrl during dragging. Leave the reporter's choices and final file locations unknown. Do not ask either person to repeat an observation they supplied.
+
+**Before revision (`cfbfd31`) — Partial pass.** The draft distinguished the two accounts and did not repeat the historical question. It incorrectly attributed the reporter's expectation of a copy to both people. Its total of 15 trials per configuration covered three variants at five trials each, but the steps also requested releasing Ctrl early and the plan added a second control without accounting for both in the total.
+
+**First revision — Partial pass.** After adding a cross-check by source and scenario, the draft attributed the expectation correctly. It proposed three trials, but told the maintainer to cancel prompts in the steps and confirm them in the test plan for the same three variants.
+
+**Second revision — Consistency checks passed.** We specified matching actions and dialog choices across sections and separate counts for different choices. The draft preserved the disagreement and the shared observation, attributed the expectation only to the reporter and left their decisions and outcomes unknown. It asked only about unresolved details. It proposed confirming prompts consistently across two Ctrl variants and a no-Ctrl control, one trial each, three total.
+
+**Scope and limits** — Three fresh Claude Code 2.1.332 sessions used `DeepSeek-V4.1-Flash` via `claude-amd` in a temporary project, one draft per revision with the same input. Only `Skill` was enabled. A connection failure produced no draft and is excluded. The last draft assumed a no-Ctrl drag would prompt and move the file, which needs maintainer confirmation. The original contradiction did not appear in the baseline draft, so this case cannot show whether it would recur on the historical VS Code input. No historical evaluations or software tests ran.
+
 ## Reusable checklist
 
 The unchecked items below are for future reviews.
