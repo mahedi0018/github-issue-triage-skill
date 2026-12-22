@@ -6,7 +6,7 @@ This skill turns a public GitHub bug report into a summary, missing information,
 
 Open this folder in Codex and give it the following prompt.
 
-> Read SKILL.md and follow it using only examples/input.md as the report. Return the triage in chat. Leave files and GitHub unchanged.
+> Read examples/input.md first. Then read SKILL.md and follow its instructions using the report already in context. Return the triage in chat. Leave files and GitHub unchanged.
 
 Compare the answer with [the sample triage](examples/output.md). Check whether it preserves the counts, attributes both attempts to the reporter and leaves the cache theory unconfirmed. Wording can vary.
 
