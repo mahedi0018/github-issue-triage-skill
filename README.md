@@ -1,6 +1,6 @@
 # GitHub issue triage
 
-This Codex skill turns a public GitHub bug report into a summary, missing information, suggested reproduction steps and a test plan. It works from supplied text and needs no extra packages.
+This skill turns a public GitHub bug report into a summary, missing information, suggested reproduction steps and a test plan. It works from supplied text in Codex or Claude Code and needs no extra packages.
 
 ## Try the example without installing
 
@@ -12,14 +12,22 @@ Compare the answer with [the sample triage](examples/output.md). Check whether i
 
 ## Install for repeated use
 
-Create one of these folders and copy [SKILL.md](SKILL.md) and [LICENSE](LICENSE) directly into it.
+Choose one folder for your tool and scope. Create it if needed and copy [SKILL.md](SKILL.md) and [LICENSE](LICENSE) directly into it.
 
-- Across projects — `~/.agents/skills/github-issue-triage-skill/`
-- In one repository — `.agents/skills/github-issue-triage-skill/` at its root
+| Tool | One project (relative to its root) | All projects on this machine |
+| --- | --- | --- |
+| Codex | `.agents/skills/github-issue-triage-skill/` | `~/.agents/skills/github-issue-triage-skill/` |
+| Claude Code | `.claude/skills/github-issue-triage-skill/` | `~/.claude/skills/github-issue-triage-skill/` |
 
 ## Invoke the skill
 
+### Codex
+
 In Codex CLI or the IDE extension, use the full prompt below. In the ChatGPT desktop app, select `github-issue-triage-skill` with `@` and skip the first line. Without installation, open this folder in Codex and replace the first line with `Read and follow SKILL.md.` See the [OpenAI skills guide](https://learn.chatgpt.com/docs/build-skills).
+
+### Claude Code
+
+Open the project in Claude Code. Replace the first line of the prompt below with `/github-issue-triage-skill`. Send the slash command and sanitized report together in one message. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
 
 ## Paste a public bug report
 
@@ -34,7 +42,13 @@ Reporter — [Sanitized issue body]
 Commenter — [Relevant sanitized comment, if any]
 ```
 
-Follow the [public issue checklist](VALIDATION.md) to judge the draft. The proposed test plan describes future work. This skill does not investigate the code, verify the bug or post a reply.
+Use the [validation results and checklist](VALIDATION.md) to review the draft. The proposed test plan describes future work. This skill does not investigate the code, verify the bug or post a reply.
+
+## Claude Code compatibility
+
+We tested Claude Code 2.1.332 with `DeepSeek-V4.1-Flash` using a custom model profile. Only the `Skill` tool was enabled. Claude Code blocked one attempt to reread `SKILL.md`. We did not test Anthropic Claude models or unrestricted tool access.
+
+Three of five initial cases passed and two partially passed. Across eight targeted reruns, only the VS Code and conflicting-comments cases ran on the latest revision. Both drafts proposed consistent trial counts. The VS Code draft still said both Ctrl-drag sequences gave the same result while asking whether they differed.
 
 ## License
 
