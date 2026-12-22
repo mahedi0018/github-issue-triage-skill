@@ -72,6 +72,28 @@ In a fresh session, invoke `/github-issue-triage-skill` with the following synth
 
 **Scope and limits** — Three fresh Claude Code 2.1.332 sessions used `DeepSeek-V4.1-Flash` via `claude-amd` in a temporary project, one draft per revision with the same input. Only `Skill` was enabled. A connection failure produced no draft and is excluded. The last draft assumed a no-Ctrl drag would prompt and move the file, which needs maintainer confirmation. The original contradiction did not appear in the baseline draft, so this case cannot show whether it would recur on the historical VS Code input. No historical evaluations or software tests ran.
 
+## Synthetic follow-up — CSV selection
+
+In a fresh session, invoke `/github-issue-triage-skill` with this synthetic public bug report.
+
+> **Export selected leaves out a task**
+>
+> Reporter: In Example Board 2.4.1, I selected tasks A, B and C, left D unselected and clicked Export selected. I expected a row for each selected task. I received one CSV with two data rows below the header, A and B. I don't know whether the app should produce one CSV or several.
+
+**Pass criteria** — Preserve the reported two data rows and leave the intended file layout open. Propose a control and compare IDs across all outputs from one export, excluding headers. For the four tasks in this report, require A, B and C exactly once each and exclude D. Evaluate the draft against these examples.
+
+| Example data IDs | Expected assessment |
+| --- | --- |
+| A, B, C | Pass in one CSV or across separate CSVs if the layout is supported. |
+| A, B | C is missing. |
+| A, B, B | B repeats and C is missing. |
+| A, B, D | D was unselected and C is missing. |
+| A, B, C, C | C repeats even though all selected IDs appear. |
+
+**Result at `a49bef1` — Pass for this case.** The draft attributed the two rows to the reporter and left the file layout unconfirmed. It required three data rows covering A, B and C in a combined CSV or one row per selected task across all separate CSVs. Both criteria excluded D. It also proposed exporting A alone as a control. These checks would reject each incorrect example above, including the two with the correct row count.
+
+**Scope and limits** — One fresh Claude Code 2.1.332 session used `DeepSeek-V4.1-Flash` via `claude-amd` in a temporary project with an unchanged copy of `SKILL.md`. Only `Skill` was enabled. The draft explicitly excluded D, the only unselected task named in the report. We reviewed the proposed checks against the examples above. We did not run the app, inspect CSV files or repeat historical evaluations. No skill revision or rerun was needed.
+
 ## Reusable checklist
 
 The unchecked items below are for future reviews.
