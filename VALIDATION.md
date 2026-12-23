@@ -140,6 +140,25 @@ At `bd32165`, we ran each case once in a fresh Claude Code 2.1.332 session using
 
 **Scope and limits** — We checked the three replies for the supplied values and reviewed the follow-up questions. All replies met the criteria. The session logs showed no tool calls. These results cover only these inputs and settings. We ran no reported software and repeated no historical evaluations. No skill revision or rerun was needed.
 
+## Synthetic follow-up — Conflicting comments and corrections
+
+We reviewed three synthetic Example Board reports in a temporary project. Each case started in a fresh Claude Code 2.1.332 session with `DeepSeek-V4.1-Flash` via `claude-amd` and an unchanged copy of `SKILL.md` from `627d820`. Only `Skill` was enabled.
+
+### Initial results
+
+- **Version conflict — Pass.** The reporter saw two blank print previews on 2.4.1 in Chrome. A commenter saw all four tasks once on 2.4.2 in Firefox on their own board. The draft kept both accounts separate, left the fix unconfirmed and proposed comparing versions in Chrome on the same board.
+- **Reporter correction — Partial pass.** The reporter corrected 5/5 filter resets to 3/5 within 10 seconds for the same five refreshes. The draft retained both figures but still called the discrepancy unresolved.
+- **Competing causes — Partial pass.** The reporter saw a saved title revert from Green to Blue after reload. A saw Green after clearing the cache. B saw Green after switching from Wi-Fi to wired. The draft treated both explanations as hypotheses and proposed separate checks, but labeled Wi-Fi as part of the reported case. Only B specified a network.
+
+### Revision and targeted reruns
+
+We clarified that an explicit correction by the same source supersedes the earlier value for that observation. Added test conditions must be labeled as proposals and kept separate from each person's reported setup.
+
+- **Reporter correction — Pass.** The draft used 3/5 as the corrected count and marked 5/5 as superseded. It preserved the two attempts where Open remained selected at 10 seconds. It proposed five refresh trials and five no-refresh controls, each observed for 10 seconds.
+- **Competing causes — Pass.** The draft left the reporter's network unknown and attributed the Wi-Fi change to B. It proposed separate cache and network checks alongside a control and explained why neither observation established the cause.
+
+**Scope and limits** — Only the two partial passes were rerun, once each with identical input. The version case was evaluated only before the revision. All five drafts included the four triage sections and stated that no reproduction or tests ran. The logs showed no tool calls. We reviewed drafts only. No proposed trials or historical evaluations ran.
+
 ## Reusable checklist
 
 The unchecked items below are for future reviews.
