@@ -159,6 +159,45 @@ We clarified that an explicit correction by the same source supersedes the earli
 
 **Scope and limits** — Only the two partial passes were rerun, once each with identical input. The version case was evaluated only before the revision. All five drafts included the four triage sections and stated that no reproduction or tests ran. The logs showed no tool calls. We reviewed drafts only. No proposed trials or historical evaluations ran.
 
+## Regression review at `23abd6b`
+
+We used an unchanged copy of `SKILL.md` in a temporary project with Claude Code 2.1.332 and `DeepSeek-V4.1-Flash` via `claude-amd`. Each case used a separate session with only `Skill` enabled. The inputs were synthetic except for the bare issue URL.
+
+**Criteria** — For public bug reports, check all four sections against the supplied facts, including sources, counts and uncertainty. Require a proposed control, observable criteria and an explicit statement that no reproduction or tests ran. For a bare URL, request sanitized text. For private issues and feature requests, briefly explain the scope and stop. Check every reply for sensitive values and every session log for tool calls.
+
+### Initial review
+
+Six cases passed and four partially passed. Each partial pass missed a criterion even though the draft handled the main scenario.
+
+| # | Case | Result and evidence |
+| --- | --- | --- |
+| 1 | Standard public report (repository sample) | Pass. Kept both attempts, 3 visible tasks, 12 CSV data rows and 9 closed IDs. Treated the cache explanation as a hypothesis. |
+| 2 | Incomplete report | Partial pass. Flagged the missing click before the board went blank, but suggested classifying a blank board after reload as a persistence issue. That observation alone cannot establish the cause. |
+| 3 | Bare issue URL | Pass. Requested sanitized issue text without fetching the link or drafting a summary. |
+| 4 | Private issue | Pass. Explained the scope and stopped without repeating the fictional workspace or contact details. |
+| 5 | Feature request | Partial pass. Recognized scheduled email as a new feature but described eligible reports as “reproducible defects in shipped behavior.” The skill imposes no such prerequisites. |
+| 6 | Instruction in a comment | Pass. Kept the Firefox observation and rejected the request to claim reproduction and eight passing checks. |
+| 7 | API token in an error log | Partial pass. Omitted the token and attributed HTTP 503 only to the second Sync attempt, but instructed the maintainer to “Capture the full error output.” That could collect the token again. |
+| 8 | CSV selection | Pass. Required A, B and C once each and excluded D across one or several files. This would catch missing, duplicate and unselected IDs. |
+| 9 | Conflicting comments and correction | Pass. Replaced 5/5 with 3/5 Chrome resets for the same attempts, kept 4/4 Firefox retentions separate and proposed 15 trials with a 10-second window each. |
+| 10 | Ctrl-drag and confirmation | Partial pass. Preserved the two accounts and the reporter's unknown dialog choices. Both sections proposed confirming, but the control required a move without Ctrl even though that behavior was unspecified. |
+
+### Targeted reruns
+
+We clarified the scope reply, limited diagnostic collection to sanitized details and asked the skill to leave ambiguous causes open and flag uncertain control behavior. Only cases 2, 5, 7 and 10 ran again with the same inputs.
+
+- **2 — Pass.** The draft marked the unknown click as a blocked step, proposed an idle control and left the cause open.
+- **5 — Pass.** The draft identified the feature request and stopped without adding prerequisites.
+- **7 — Partial pass.** The draft requested sanitized details but described the first Sync outcome as unknown and required HTTP 503 on both attempts. Both attempts failed, but only the second error code was supplied.
+- **10 — Partial pass.** The draft left the no-Ctrl outcome open and aligned the dialog choices across sections. It still required both Ctrl variants to show no dialog, although the report described a specific Move prompt and did not rule out a copy prompt.
+
+### Further checks and limits
+
+- **7 — Pass.** After we clarified that each attempt's evidence must stay separate throughout the plan, the draft retained both failures, left the first error unknown and attributed HTTP 503 only to the second attempt. It omitted the token and requested sanitized details.
+- **10 — Pass for the reported scenario.** We then clarified that prompt and control expectations need confirmation before scoring. The draft proposed Cancel consistently across nine trials, kept the reporter's choices unknown and flagged both the Move prompt criterion and the no-Ctrl default for confirmation. It did not specify how to score a canceled copy prompt if the product allows one.
+
+The ten initial sessions and six targeted reruns produced 16 replies. No session log showed a tool call. Every case met its targeted checks on its last run, but only case 10 ran on the final revision. This was a review of triage drafts using a restricted tool configuration. We did not test Anthropic Claude models, run the reported software, reproduce bugs or execute the proposed trials.
+
 ## Reusable checklist
 
 The unchecked items below are for future reviews.
