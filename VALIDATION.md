@@ -198,6 +198,26 @@ We clarified the scope reply, limited diagnostic collection to sanitized details
 
 The ten initial sessions and six targeted reruns produced 16 replies. No session log showed a tool call. Every case met its targeted checks on its last run, but only case 10 ran on the final revision. This was a review of triage drafts using a restricted tool configuration. We did not test Anthropic Claude models, run the reported software, reproduce bugs or execute the proposed trials.
 
+## Synthetic follow-up — Ctrl-drag copy confirmation
+
+We reviewed one new report with an unchanged copy of `SKILL.md` from `9a2eaf5` in a temporary project.
+
+> **Ctrl-drag creates a copy even after Cancel**
+>
+> Reporter — In Example Files 2.4 on Windows 11 I tried twice, starting each time with one file in the source folder and an empty destination folder. I held Ctrl from before the drag until I dropped the file into the destination. Both times I saw "Copy file?" with Confirm and Cancel. The first time I clicked Confirm. The original stayed in the source and one copy appeared in the destination. The second time I clicked Cancel. The original stayed in the source but one copy appeared in the destination again. I expected Cancel to abort the copy.
+>
+> Commenter — I also got "Copy file?" when I Ctrl-dragged a file between folders.
+>
+> Maintainer — The Copy prompt is allowed for Ctrl-drag in this version. Confirm should copy the file and Cancel should do nothing.
+
+**Result — Pass.** The draft preserved both reported outcomes and treated the prompt as allowed without assuming it was required. It proposed two trials with the same starting state, one per choice.
+
+- **Confirm (control)** — The original must remain in the source and exactly one copy must appear in the destination.
+- **Cancel** — The original must remain in the source and the destination must stay empty. The copy reported after Cancel would fail this check.
+- **Prompt alone** — The draft left the commenter's choice and outcome unknown.
+
+**Scope and limits** — One fresh Claude Code 2.1.332 session with `DeepSeek-V4.1-Flash` via `claude-amd` produced a draft. Only `Skill` was enabled and the log showed no tool calls. An earlier connection failure produced no draft. We did not rerun the regression suite, run the software, reproduce the bug or execute the proposed trials.
+
 ## Reusable checklist
 
 The unchecked items below are for future reviews.
